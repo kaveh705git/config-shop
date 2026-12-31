@@ -4,16 +4,16 @@
     <meta charset="utf-8">
     <title>Redirecting...</title>
     <script>
-      var path = window.location.pathname;
-      var base = '/config-shop/';
-      var rest = path.startsWith(base) ? path.slice(base.length) : path;
-      // اگر مسیر reset-password بود، مستقیم به همان مسیر برو
-      if (rest === 'reset-password') {
-        window.location.replace(base + 'reset-password');
-      } else {
-        // برای سایر مسیرها (مثل admin یا account) به صفحه اصلی برگرد
-        window.location.replace(base + '?redirect=' + encodeURIComponent(rest));
-      }
+      // روش استاندارد SPA GitHub Pages
+      var segmentCount = 1; // چون سایت در /config-shop/ است
+      var l = window.location;
+      l.replace(
+        l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +
+        l.pathname.split('/').slice(0, 1 + segmentCount).join('/') + '/?/' +
+        l.pathname.slice(1).split('/').slice(segmentCount).join('/').replace(/&/g, '~and~') +
+        (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+        l.hash
+      );
     </script>
   </head>
   <body></body>
