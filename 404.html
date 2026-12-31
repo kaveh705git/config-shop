@@ -7,7 +7,13 @@
       var path = window.location.pathname;
       var base = '/config-shop/';
       var rest = path.startsWith(base) ? path.slice(base.length) : path;
-      window.location.replace(base + '?redirect=' + encodeURIComponent(rest));
+      // اگر مسیر reset-password بود، مستقیم به همان مسیر برو
+      if (rest === 'reset-password') {
+        window.location.replace(base + 'reset-password');
+      } else {
+        // برای سایر مسیرها (مثل admin یا account) به صفحه اصلی برگرد
+        window.location.replace(base + '?redirect=' + encodeURIComponent(rest));
+      }
     </script>
   </head>
   <body></body>
