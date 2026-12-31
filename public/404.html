@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Redirecting...</title>
+    <script>
+      var path = window.location.pathname;
+      var base = '/config-shop/';
+      var rest = path.startsWith(base) ? path.slice(base.length) : path;
+      window.location.replace(base + '?redirect=' + encodeURIComponent(rest));
+    </script>
+  </head>
+  <body></body>
+</html>
